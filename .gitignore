@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Env
+.env
+.env.local
+.env.*.local
+
+# Artefactos ML
+ml-training/artifacts/*.pkl
+ml-training/artifacts/*.joblib
+ml-training/data/processed/*
+!ml-training/data/processed/.gitkeep
+backend/app/ml/_cache/
+
+# Node / frontend
+node_modules/
+dist/
+.vite/
+
+# DB local
+*.sqlite
+*.sqlite3
+*.db
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp

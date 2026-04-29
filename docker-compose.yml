@@ -1,0 +1,73 @@
+# ──────────────────────────────────────────────────────────────
+# SI-CAD · Orquestación local
+#   - db        PostgreSQL 16
+#   - backend   FastAPI (uvicorn) con artefacto ML montado
+#   - frontend  React build servido por nginx
+# ──────────────────────────────────────────────────────────────
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: sicad-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: sicad
+      POSTGRES_PASSWORD: sicad
+      POSTGRES_DB: sicad
+    volumes:
+      - sicad_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sicad -d sicad"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: sicad-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_NAME: SI-CAD
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_HOST: 0.0.0.0
+      APP_PORT: "8000"
+      LOG_LEVEL: INFO
+      CORS_ORIGINS: "http://localhost,http://localhost:5173,http://localhost:3000"
+      DATABASE_URL: "postgresql+psycopg://sicad:sicad@db:5432/sicad"
+      ML_ARTIFACTS_DIR: "/ml-training/artifacts"
+      ML_ACTIVE_MODEL: "v1.0.0"
+      ML_ENCODER_NAME: "paraphrase-multilingual-MiniLM-L12-v2"
+      ML_MAX_INPUT_CHARS: "50000"
+      API_RATE_LIMIT_PER_MIN: "120"
+    volumes:
+      # Artefactos del modelo entrenado off-line.
+      - ./ml-training/artifacts:/ml-training/artifacts:ro
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+      args:
+        # Cuando el frontend corre en el navegador del host, llama a
+        # la API expuesta en localhost:8000 (no al nombre del servicio).
+        VITE_API_BASE_URL: "http://localhost:8000"
+    container_name: sicad-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+
+volumes:
+  sicad_pgdata:

@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(.venv/bin/pip install *)",
+      "Bash(.venv/bin/uvicorn app.main:app --reload --port 8000)",
+      "Bash(curl -s http://localhost:8000/healthz)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(pkill -f \"uvicorn app.main\")",
+      "Bash(.venv/bin/uvicorn app.main:app --port 8000)",
+      "Bash(python3 -m json.tool)",
+      "Bash(curl -s http://localhost:8000/api/v1/health)",
+      "Bash(curl -s http://localhost:8000/openapi.json)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f'{list\\(v.keys\\(\\)\\)[0].upper\\(\\)} {k}'\\) for k,v in d['paths'].items\\(\\)]\")",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:8000/api/v1/model/active)",
+      "Bash(curl -s -X POST http://localhost:8000/api/v1/classify -H 'Content-Type: application/json' -d '{\"text\": \"Se adjunta la factura #1042 por servicios de consultoría correspondiente al mes de marzo. El monto total es de $15,400 pesos más IVA.\"}')",
+      "Bash(curl -s http://localhost:5173/health)",
+      "Bash(curl -s \"http://localhost:5173/api/v1/categories\")"
+    ]
+  }
+}
