@@ -18,3 +18,12 @@ body {
   font-variant-numeric: tabular-nums;
   font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
+
+/* Animación suave de entrada para el overlay del modal */
+@keyframes fadein {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.animate-fadein {
+  animation: fadein 120ms ease-out;
+}

@@ -7,7 +7,7 @@ import type {
   Category,
   ClassifyResponse,
   HealthStatus,
-  Prediction,
+  PredictionDetail,
   PredictionList,
 } from "./types";
 
@@ -79,7 +79,7 @@ export const api = {
     request<PredictionList>(`/api/v1/predictions?limit=${limit}&offset=${offset}`),
 
   getPrediction: (id: string) =>
-    request<Prediction>(`/api/v1/predictions/${encodeURIComponent(id)}`),
+    request<PredictionDetail>(`/api/v1/predictions/${encodeURIComponent(id)}`),
 };
 
 export { ApiException };

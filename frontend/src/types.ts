@@ -31,6 +31,13 @@ export interface Prediction {
   created_at: string;
 }
 
+export interface PredictionDetail extends Prediction {
+  /** Texto original del documento (sólo se devuelve en el endpoint detalle). */
+  text: string;
+  text_hash: string;
+  source: string;
+}
+
 export interface PredictionList {
   items: Prediction[];
   total: number;
