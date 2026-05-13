@@ -26,10 +26,19 @@ def test_predictions_list_pagination(client):
 
 
 def test_get_prediction_by_id(client):
-    pid = _post(client, "Balance general al 30/04/2026").json()["prediction_id"]
+    text = "Balance general al 30/04/2026 - asiento contable cierre."
+    pid = _post(client, text).json()["prediction_id"]
     resp = client.get(f"/api/v1/predictions/{pid}")
     assert resp.status_code == 200
-    assert resp.json()["id"] == pid
+    body = resp.json()
+    assert body["id"] == pid
+    # El detalle expone el texto original y metadatos del documento.
+    assert body["text"] == text
+    assert body["text_hash"]
+    assert body["source"] == "api"
+    assert body["category_code"]
+    assert body["model_version"]
+    assert "probabilities" in body
 
 
 def test_get_prediction_not_found(client):

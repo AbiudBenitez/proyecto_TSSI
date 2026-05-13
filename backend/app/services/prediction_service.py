@@ -110,6 +110,7 @@ def get_prediction(db: Session, prediction_id: str) -> Prediction | None:
         .options(
             selectinload(Prediction.category),
             selectinload(Prediction.model_version),
+            selectinload(Prediction.document),
         )
     )
     return db.scalar(stmt)
