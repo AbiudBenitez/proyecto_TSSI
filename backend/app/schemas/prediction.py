@@ -24,3 +24,15 @@ class PredictionListOut(BaseModel):
     total: int
     limit: int
     offset: int
+
+
+class PredictionDetailOut(PredictionOut):
+    """Detalle extendido: incluye el texto original del documento.
+
+    Se devuelve sólo en `GET /predictions/{id}` — la lista mantiene la
+    forma reducida para no inflar el payload del historial.
+    """
+
+    text: str
+    text_hash: str
+    source: str
